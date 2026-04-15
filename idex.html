@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>📘 SBTI·考研人版 | 你考研到底图啥？</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(145deg, #e9f2fc 0%, #d4e4fc 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #1e2f4d;
+        }
+
+        .container {
+            max-width: 720px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid #b0c8e0;
+            border-radius: 36px;
+            box-shadow: 0 15px 30px rgba(0, 35, 70, 0.08);
+            padding: 28px 24px 36px;
+            transition: all 0.2s;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-align: center;
+            margin-bottom: 6px;
+            color: #1e3a6b;
+            text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.8);
+            word-break: break-word;
+        }
+
+        .sbti-badge {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .sbti-letter {
+            background: #2a6ebb;
+            color: white;
+            font-weight: 700;
+            font-size: 1.8rem;
+            padding: 6px 18px;
+            border-radius: 60px;
+            box-shadow: 0 4px 0 #143b66;
+            transform: rotate(-1deg);
+            border: 2px solid #c1daf5;
+        }
+
+        .subhead {
+            text-align: center;
+            font-size: 1.1rem;
+            background: #ffffffc2;
+            padding: 12px 18px;
+            border-radius: 50px;
+            margin: 12px 0 22px;
+            border-left: 6px solid #2a6ebb;
+            border-right: 6px solid #2a6ebb;
+            font-weight: 500;
+            backdrop-filter: blur(4px);
+            color: #1f3a5f;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+
+        .test-area {
+            background: #ffffffd6;
+            border-radius: 28px;
+            padding: 22px 18px;
+            border: 1px solid #b6cee8;
+            box-shadow: inset 0 1px 4px #ffffff, 0 8px 12px -6px rgba(31, 58, 95, 0.08);
+        }
+
+        .question-item {
+            margin-bottom: 28px;
+            border-bottom: 2px dashed #a7bfdd;
+            padding-bottom: 20px;
+        }
+
+        .q-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #1e3a6b;
+        }
+
+        .q-emoji {
+            font-size: 1.8rem;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            padding-left: 8px;
+        }
+
+        .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            background: #f6faff;
+            padding: 12px 16px;
+            border-radius: 24px 8px 24px 8px;
+            border: 1.5px solid #bdd2ec;
+            cursor: pointer;
+            transition: all 0.15s;
+            box-shadow: 0 3px 0 #d6e3f5;
+        }
+
+        .option:hover {
+            background: #e1edff;
+            border-color: #2a6ebb;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 0 #b6cee8;
+        }
+
+        .option input[type="radio"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            border: 2px solid #7fa1cc;
+            border-radius: 50%;
+            background: white;
+            margin-top: 3px;
+            position: relative;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .option input[type="radio"]:checked {
+            border-color: #1e6bc7;
+            background: #2a6ebb;
+            box-shadow: 0 0 0 3px #b8d2ff inset, 0 0 8px #9bbcf0;
+        }
+
+        .option-text {
+            font-size: 1.05rem;
+            line-height: 1.45;
+            color: #1f3a5f;
+            font-weight: 500;
+            word-break: break-word;
+        }
+
+        .action-bar {
+            display: flex;
+            justify-content: space-between;
+            margin: 24px 4px 16px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            background: #2a6ebb;
+            color: white;
+            border: none;
+            font-weight: 600;
+            font-size: 1.25rem;
+            padding: 14px 24px;
+            border-radius: 60px;
+            box-shadow: 0 6px 0 #143b66;
+            cursor: pointer;
+            border: 1px solid #c2daf5;
+            transition: 0.08s linear;
+            letter-spacing: 1px;
+            flex: 1 1 160px;
+            text-align: center;
+        }
+
+        .btn.reset-btn {
+            background: #dce6f2;
+            box-shadow: 0 6px 0 #9bb1c9;
+            color: #1f3a5f;
+            border-color: #f0f7ff;
+        }
+
+        .btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 2px 0 #143b66;
+        }
+
+        .reset-btn:active {
+            box-shadow: 0 2px 0 #7f98b3;
+        }
+
+        .result-card {
+            margin-top: 28px;
+            background: #ffffffea;
+            border-radius: 32px 12px 32px 12px;
+            padding: 24px 22px;
+            border: 2px solid #2a6ebb;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 12px 18px -8px rgba(21, 60, 105, 0.1);
+            transition: 0.2s;
+        }
+
+        .result-english {
+            font-size: 4rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: #1e3a6b;
+            text-shadow: 3px 3px 0 #cfdff2;
+            line-height: 1.1;
+            word-break: break-word;
+        }
+
+        .result-type-cn {
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin: 8px 0 14px;
+            color: #0b2c4e;
+        }
+
+        .funny-explanation {
+            font-size: 1.25rem;
+            background: #e3edfb;
+            padding: 16px 20px;
+            border-radius: 28px 8px 28px 8px;
+            border-left: 12px solid #1e6bc7;
+            color: #1f3a5f;
+            font-style: italic;
+            box-shadow: inset 0 0 6px #ffffff;
+        }
+
+        .warning-text {
+            color: #c04242;
+            text-align: center;
+            margin: 12px 0 -6px;
+            font-weight: 500;
+        }
+
+        .footer-note {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            text-align: center;
+            color: #446688;
+        }
+
+        .sbti-def {
+            font-family: 'Courier New', monospace;
+            background: #dae5f5;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            display: inline-block;
+            color: #1e3a6b;
+            font-weight: 500;
+        }
+
+        .highlight {
+            color: #1e6bc7;
+            font-weight: 600;
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2rem; }
+            .result-english { font-size: 2.8rem; }
+            .option-text { font-size: 0.95rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🧊 考研人SBTI 🧊</h1>
+    <div class="sbti-badge">
+        <span class="sbti-letter">S</span>
+        <span class="sbti-letter">B</span>
+        <span class="sbti-letter">T</span>
+        <span class="sbti-letter">I</span>
+    </div>
+    <div class="subhead">
+        ⚡ Study · Book · Test · Indicator ⚡<br>
+        <span style="font-size: 0.9rem;">(读研动机科学算命·纯属娱乐但超准)</span>
+    </div>
+
+    <div class="test-area">
+        <div id="questionsContainer" class="questions-list"></div>
+        
+        <div class="action-bar">
+            <button class="btn" id="submitTest">🔍 查看我的考研人格</button>
+            <button class="btn reset-btn" id="resetTest">🔄 再测一次 (摆烂重开)</button>
+        </div>
+        <div id="warningMsg" class="warning-text"></div>
+    </div>
+
+    <div id="resultPanel" class="result-card" style="display: none;">
+        <div class="result-english" id="resultEngWord">DEGREE</div>
+        <div class="result-type-cn" id="resultTypeCn">学历提升者</div>
+        <div class="funny-explanation" id="resultJoke">“为了那张纸，我变成狼人模样，头发掉光也在所不惜。”</div>
+        <div style="margin-top: 20px; text-align: right; font-size: 1.2rem; color:#1e3a6b;">—— SBTI 鉴定完毕 ✅</div>
+    </div>
+    <div class="footer-note">
+        <span class="sbti-def">📖 S=Study(学海无涯)  B=Book(啃书)  T=Test(考试)  I=Indicator(人间真实)</span><br>
+        <span>⚠️ 本测试极具网感，如有雷同，一定是考研人的共脑。</span>
+    </div>
+</div>
+
+<script>
+    (function() {
+        "use strict";
+
+        const questions = [
+            {
+                q: "你决定考研的那个深夜，脑海中反复播放的画面是？",
+                emoji: "🌙",
+                options: [
+                    { text: "📜 拿着硕士录取通知书自拍发朋友圈，文案都想好了", weights: [3, 0, 0, 1, 1] },
+                    { text: "💼 招聘软件上「硕士优先」四个大字刺痛了我", weights: [0, 3, 0, 0, 1] },
+                    { text: "🏃 这辈子再也不想学本专业了，必须跨！跨！跨！", weights: [0, 0, 3, 1, 0] },
+                    { text: "🌱 我想遇见更好的自己，顺便在图书馆岁月静好", weights: [1, 0, 1, 3, 0] },
+                    { text: "🛌 只要考得上，就能合法地再躺三年（学生证yyds）", weights: [0, 1, 0, 0, 3] }
+                ]
+            },
+            {
+                q: "考研期间你转发的锦鲤/高分喷雾文案，本质是？",
+                emoji: "🐟",
+                options: [
+                    { text: "🎓 一种仪式感，反正我要的是那张学历证书", weights: [3, 0, 0, 0, 1] },
+                    { text: "📊 简历镀金喷雾，喷完offer薪资+20%", weights: [0, 3, 0, 0, 0] },
+                    { text: "🔁 转发能保佑我跨专业成功，远离天坑", weights: [0, 0, 3, 1, 0] },
+                    { text: "🧘 内心成长喷雾，喷一下感觉灵魂升华", weights: [1, 0, 1, 3, 0] },
+                    { text: "⏳ 拖延症晚期，转发了就等于复习了，再拖一天", weights: [0, 1, 0, 0, 3] }
+                ]
+            },
+            {
+                q: "在图书馆看到有人用肖四/专业课占座，你的第一反应？",
+                emoji: "💺",
+                options: [
+                    { text: "😤 无所谓，我只想赶紧拿到硕士学历，不跟他们卷", weights: [3, 0, 0, 0, 1] },
+                    { text: "📸 拍照发校园墙：「这就是就业压力，连座都卷」", weights: [0, 3, 0, 0, 0] },
+                    { text: "🤔 如果是我跨考的目标专业，我就原谅他", weights: [0, 0, 3, 1, 0] },
+                    { text: "✨ 内心平静，占座也是一种个人成长", weights: [1, 0, 0, 3, 0] },
+                    { text: "🦥 占座好啊，说明人多……就业形势严峻，再苟三年", weights: [0, 1, 0, 0, 3] }
+                ]
+            },
+            {
+                q: "如果考研失败，你的Plan B更接近？",
+                emoji: "🆘",
+                options: [
+                    { text: "📌 调剂！有个学上就行，学历最重要", weights: [3, 1, 0, 0, 1] },
+                    { text: "🏢 立马投入考公/考编/海投，提升竞争力刻不容缓", weights: [0, 3, 0, 0, 0] },
+                    { text: "🔄 明年再战！一定要跨到我爱的专业", weights: [0, 0, 3, 1, 0] },
+                    { text: "🌍 gap一年探索人生，个人成长不能停", weights: [0, 0, 1, 3, 0] },
+                    { text: "😴 继续考！再考一年就能再拖一年就业", weights: [0, 1, 0, 0, 3] }
+                ]
+            },
+            {
+                q: "考研自习室听到旁边人叹气，你心里想的是？",
+                emoji: "😮‍💨",
+                options: [
+                    { text: "📚 叹气很正常，为了学历都这样", weights: [3, 0, 0, 0, 1] },
+                    { text: "📉 现在不卷，以后简历更难看，加油吧兄弟", weights: [0, 3, 0, 0, 0] },
+                    { text: "🏃‍♂️ 他要是跨考的我就平衡了，大家都想逃", weights: [0, 0, 3, 1, 0] },
+                    { text: "🧠 每一次叹气都是成长的BGM", weights: [1, 0, 1, 3, 0] },
+                    { text: "🦦 多叹一会儿，反正我也不想立刻就业", weights: [0, 0, 0, 0, 3] }
+                ]
+            },
+            {
+                q: "你考研期间最常用的表情包是？",
+                emoji: "😂",
+                options: [
+                    { text: "📄「硕士文凭拿来吧你」", weights: [3, 0, 0, 1, 1] },
+                    { text: "💸「不考研，去电子厂？」", weights: [0, 3, 0, 0, 0] },
+                    { text: "🔁「跨考人，跨考魂」", weights: [0, 0, 3, 1, 0] },
+                    { text: "🌱「遇见更好的自己.jpg」", weights: [1, 0, 1, 3, 0] },
+                    { text: "⏰「再玩五分钟就学……再玩五分钟……」", weights: [0, 1, 0, 0, 3] }
+                ]
+            },
+            {
+                q: "导师说「你这基础有点薄弱啊」，你的内心OS？",
+                emoji: "👨‍🏫",
+                options: [
+                    { text: "🙏 只要能拿学历，薄弱就薄弱吧", weights: [3, 0, 0, 0, 1] },
+                    { text: "📈 我补！为了就业竞争力我啥都能补", weights: [0, 3, 0, 0, 0] },
+                    { text: "🔁 跨专业当然薄弱，但我会逆袭！", weights: [0, 0, 3, 1, 0] },
+                    { text: "🧗 这正是我追求个人成长的好机会", weights: [1, 0, 1, 3, 0] },
+                    { text: "🕳️ 薄弱就薄弱……反正读研能缓三年", weights: [0, 0, 0, 0, 3] }
+                ]
+            },
+            {
+                q: "考研上岸后，你第一条朋友圈打算发什么？",
+                emoji: "🎉",
+                options: [
+                    { text: "🎓「终于有学上了，学历+1」", weights: [3, 1, 0, 0, 0] },
+                    { text: "💪「大厂，我来啦！」（配offer截图）", weights: [0, 3, 0, 0, 0] },
+                    { text: "🦋「从XX专业跨到YY，轻舟已过万重山」", weights: [0, 0, 3, 1, 0] },
+                    { text: "🌟「感谢没有放弃的自己，继续成长」", weights: [1, 0, 0, 3, 0] },
+                    { text: "🍃「又可以续费三年学生身份，美滋滋」", weights: [0, 1, 0, 0, 3] }
+                ]
+            }
+        ];
+
+        const personality = [
+            { eng: "DEGREE", cn: "学历提升者", joke: "为了那张纸，我变成狼人模样，头发掉光也在所不惜。📜✨" },
+            { eng: "EMPLOYABLE", cn: "就业战士", joke: "简历上多一行，工资多一千（HR看了直呼内行）。💼🔥" },
+            { eng: "ESCAPE", cn: "跨专业逃兵", joke: "逃离生化环材，拥抱新坑——坑坑不一样，但快乐就完事了。🏃💨" },
+            { eng: "GROWTH", cn: "自我实现家", joke: "只要我成长得够快，迷茫和贫穷就追不上我。🌱🧘" },
+            { eng: "DELAY", cn: "延迟就业大师", joke: "三年缓冲期，校园该溜子，学生证就是我最好的医美。🦥🎟️" }
+        ];
+
+        const container = document.getElementById('questionsContainer');
+        const submitBtn = document.getElementById('submitTest');
+        const resetBtn = document.getElementById('resetTest');
+        const warningMsg = document.getElementById('warningMsg');
+        const resultPanel = document.getElementById('resultPanel');
+        const resultEngWord = document.getElementById('resultEngWord');
+        const resultTypeCn = document.getElementById('resultTypeCn');
+        const resultJoke = document.getElementById('resultJoke');
+
+        function renderQuestions() {
+            let html = '';
+            questions.forEach((item, idx) => {
+                html += `<div class="question-item">`;
+                html += `<div class="q-title"><span class="q-emoji">${item.emoji}</span> ${idx+1}. ${item.q}</div>`;
+                html += `<div class="options">`;
+                item.options.forEach((opt) => {
+                    const weightStr = opt.weights.join(',');
+                    html += `
+                        <label class="option">
+                            <input type="radio" name="q${idx}" value="${weightStr}" data-qindex="${idx}">
+                            <span class="option-text">${opt.text}</span>
+                        </label>
+                    `;
+                });
+                html += `</div></div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function resetAll() {
+            const radios = document.querySelectorAll('input[type="radio"]');
+            radios.forEach(r => r.checked = false);
+            resultPanel.style.display = 'none';
+            warningMsg.textContent = '';
+        }
+
+        function allQuestionsAnswered() {
+            for (let i = 0; i < questions.length; i++) {
+                if (!document.querySelector(`input[name="q${i}"]:checked`)) return false;
+            }
+            return true;
+        }
+
+        function calculateResult() {
+            const scores = [0, 0, 0, 0, 0];
+            for (let i = 0; i < questions.length; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                if (!selected) continue;
+                const weights = selected.value.split(',').map(Number);
+                for (let j = 0; j < 5; j++) scores[j] += weights[j];
+            }
+            let maxIndex = 0;
+            for (let i = 1; i < 5; i++) if (scores[i] > scores[maxIndex]) maxIndex = i;
+            return maxIndex;
+        }
+
+        function showResult() {
+            if (!allQuestionsAnswered()) {
+                warningMsg.textContent = '⚠️ 宝，还有题没选呢！全选完才能解锁你的SBTI人格！';
+                resultPanel.style.display = 'none';
+                return;
+            }
+            warningMsg.textContent = '';
+            const idx = calculateResult();
+            resultEngWord.textContent = personality[idx].eng;
+            resultTypeCn.textContent = personality[idx].cn;
+            resultJoke.textContent = personality[idx].joke;
+            resultPanel.style.display = 'block';
+            setTimeout(() => resultPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
+        }
+
+        submitBtn.addEventListener('click', showResult);
+        resetBtn.addEventListener('click', () => {
+            resetAll();
+            container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        container.addEventListener('change', (e) => {
+            if (e.target.matches('input[type="radio"]')) warningMsg.textContent = '';
+        });
+
+        renderQuestions();
+        resetAll();
+
+        // SBTI字母小彩蛋
+        document.querySelectorAll('.sbti-letter').forEach((b, i) => {
+            b.addEventListener('click', () => {
+                const msgs = ['📚 学吧，学无止境', '📖 啃书人，啃书魂', '📝 考试？下次一定', '🧐 人间清醒探测器'];
+                alert(msgs[i] || 'SBTI考研人格，测测你的读研原动力');
+            });
+        });
+    })();
+</script>
+</body>
+</html>, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html>
